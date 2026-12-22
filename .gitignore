@@ -1,0 +1,12 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment (secrets): ignore every .env file except the template
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
