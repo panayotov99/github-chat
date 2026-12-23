@@ -4,6 +4,7 @@
   "description": "CLI chat with Claude, extended through MCP (Model Context Protocol) servers",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@10.6.2",
   "engines": {
     "node": ">=20"
   },
@@ -12,6 +13,7 @@
     "start": "node dist/main.js",
     "dev": "tsx src/main.ts",
     "server": "tsx src/mcp-server.ts",
+    "inspect": "pnpm dlx @modelcontextprotocol/inspector@2 pnpm exec tsx src/mcp-server.ts",
     "client": "tsx src/mcp-client.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test \"test/**/*.test.ts\""
@@ -19,7 +21,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.24.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "dotenv": "^17.4.2"
+    "dotenv": "^17.4.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

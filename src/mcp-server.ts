@@ -86,8 +86,7 @@ mcp.registerTool(
   },
   editDocument,
 );
-{
-}
+
 // TODO: Write a resource to return all doc id's
 // TODO: Write a resource to return the contents of a particular doc
 // TODO: Write a prompt to rewrite a doc in markdown format

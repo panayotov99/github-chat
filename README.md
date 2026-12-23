@@ -6,7 +6,8 @@ Built with TypeScript on Node.js, using the official [Anthropic TypeScript SDK](
 
 ## Prerequisites
 
-- Node.js 20 or later (npm included)
+- Node.js 20 or later
+- [pnpm](https://pnpm.io) 10 or later (run `corepack enable` to get the version this project pins)
 - Anthropic API Key
 
 ## Setup
@@ -37,7 +38,7 @@ Never put a real key in `.env.example`: that file is committed.
 ### Step 2: Install dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### Step 3: Run the project
@@ -45,14 +46,14 @@ npm install
 Development mode runs the TypeScript sources directly with [tsx](https://github.com/privatenumber/tsx), with no build step:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Production mode compiles to `dist/` and runs plain JavaScript with Node:
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ## Usage
@@ -90,8 +91,8 @@ Use the / prefix to execute commands defined in the MCP server:
 Every MCP server script passed on the command line is started over stdio, and its tools become available to Claude alongside the built-in document server:
 
 ```bash
-npm run dev -- path/to/server.ts   # TypeScript: run through tsx
-npm start -- path/to/server.js     # JavaScript: run with node
+pnpm dev path/to/server.ts     # TypeScript: run through tsx
+pnpm start path/to/server.js   # JavaScript: run with node
 ```
 
 Servers must be `.ts`/`.mts`/`.cts` or `.js`/`.mjs`/`.cjs` files. Any other file type is rejected at startup.
@@ -100,13 +101,14 @@ Servers must be `.ts`/`.mts`/`.cts` or `.js`/`.mjs`/`.cjs` files. Any other file
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Run the app from source with tsx |
-| `npm run build` | Compile `src/` to `dist/` with `tsc` |
-| `npm start` | Run the compiled app from `dist/` |
-| `npm run server` | Run the document MCP server on its own (speaks MCP over stdin/stdout) |
-| `npm run client` | Smoke test: start the document server, connect to it, disconnect |
-| `npm run typecheck` | Type-check without emitting files |
-| `npm test` | Run the test suite (Node's built-in test runner) |
+| `pnpm dev` | Run the app from source with tsx |
+| `pnpm build` | Compile `src/` to `dist/` with `tsc` |
+| `pnpm start` | Run the compiled app from `dist/` |
+| `pnpm server` | Run the document MCP server on its own (speaks MCP over stdin/stdout) |
+| `pnpm inspect` | Open MCP Inspector in the browser to call the server's tools by hand |
+| `pnpm client` | Smoke test: start the document server, connect to it, disconnect |
+| `pnpm typecheck` | Type-check without emitting files |
+| `pnpm test` | Run the test suite (Node's built-in test runner) |
 
 ## Project structure
 
@@ -143,8 +145,8 @@ To fully implement the MCP features:
 ### Type checking and tests
 
 ```bash
-npm run typecheck
-npm test
+pnpm typecheck
+pnpm test
 ```
 
 The TypeScript compiler runs in strict mode. There is no linter configured yet.

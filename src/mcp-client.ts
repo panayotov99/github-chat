@@ -8,7 +8,10 @@ import type {
 } from "@modelcontextprotocol/sdk/types.js";
 
 import { isMainModule } from "./core/is-main.js";
-import { documentServerPath, resolveServerCommand } from "./core/server-command.js";
+import {
+  documentServerPath,
+  resolveServerCommand,
+} from "./core/server-command.js";
 
 export class MCPClient {
   private readonly command: string;
@@ -36,16 +39,15 @@ export class MCPClient {
 
   session(): Client {
     if (this.client === null) {
-      throw new Error(
-        "Client session not initialized. Call connect() first.",
-      );
+      throw new Error("Client session not initialized. Call connect() first.");
     }
     return this.client;
   }
 
   async listTools(): Promise<Tool[]> {
     // TODO: Return a list of tools defined by the MCP server
-    return [];
+    const result = await this.session().listTools();
+    return result.tools;
   }
 
   async callTool(
@@ -53,9 +55,14 @@ export class MCPClient {
     toolInput: Record<string, unknown>,
   ): Promise<CallToolResult | null> {
     // TODO: Call a particular tool and return the result
-    void toolName;
-    void toolInput;
-    return null;
+
+    const result = await this.session().callTool({
+      name: toolName,
+      arguments: toolInput,
+    });
+
+    // Old protocol versions answer with { toolResult } instead of { content }.
+    return "content" in result ? (result as CallToolResult) : null;
   }
 
   async listPrompts(): Promise<Prompt[]> {
@@ -100,10 +107,13 @@ export async function withMCPClient<T>(
   }
 }
 
-// For testing: `npm run client`
+// For testing: `pnpm client`
 async function main(): Promise<void> {
   const { command, args } = resolveServerCommand(documentServerPath());
-  await withMCPClient(new MCPClient(command, args), async () => {});
+  await withMCPClient(new MCPClient(command, args), async (client) => {
+    const result = await client.listTools();
+    console.log(JSON.stringify(result));
+  });
 }
 
 if (isMainModule(import.meta.url)) {
