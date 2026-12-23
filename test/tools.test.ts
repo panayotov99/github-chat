@@ -17,7 +17,7 @@ function fakeClient(tools: Tool[], call: (name: string) => Promise<CallToolResul
 const readDoc: Tool = {
   name: "read_doc",
   description: "Read a doc",
-  inputSchema: { type: "object", properties: { doc_id: { type: "string" } } },
+  inputSchema: { type: "object", properties: { docId: { type: "string" } } },
 };
 
 function toolUseMessage(...names: string[]): Anthropic.Message {
