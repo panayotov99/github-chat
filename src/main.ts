@@ -31,7 +31,7 @@ async function main(): Promise<void> {
     const docClient = new MCPClient(docServer.command, docServer.args);
     await docClient.connect();
     connected.push(docClient);
-    clients["doc_client"] = docClient;
+    clients["docClient"] = docClient;
 
     for (const [i, serverScript] of serverScripts.entries()) {
       const clientId = `client_${i}_${serverScript}`;

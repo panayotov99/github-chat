@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-
 import type { PromptMessage } from "@modelcontextprotocol/sdk/types.js";
 
 import { Claude } from "../src/core/claude.ts";
@@ -16,7 +15,10 @@ process.env.ANTHROPIC_API_KEY ??= "test-key"; // the client is built but never c
 
 class FakeDocClient implements DocClient {
   calls: Array<[string, Record<string, string>]> = [];
-  docs: Record<string, string> = { "plan.md": "The plan", "spec.txt": "The spec" };
+  docs: Record<string, string> = {
+    "plan.md": "The plan",
+    "spec.txt": "The spec",
+  };
   async listPrompts() {
     return [];
   }
@@ -24,9 +26,17 @@ class FakeDocClient implements DocClient {
     if (uri === "docs://documents") return Object.keys(this.docs);
     return this.docs[uri.replace("docs://documents/", "")];
   }
-  async getPrompt(name: string, args: Record<string, string>): Promise<PromptMessage[]> {
+  async getPrompt(
+    name: string,
+    args: Record<string, string>,
+  ): Promise<PromptMessage[]> {
     this.calls.push([name, args]);
-    return [{ role: "user", content: { type: "text", text: `${name} ${args.doc_id}` } }];
+    return [
+      {
+        role: "user",
+        content: { type: "text", text: `${name} ${args.docId}` },
+      },
+    ];
   }
 }
 
@@ -39,11 +49,18 @@ class TestableCliChat extends CliChat {
 
 describe("CliChat", () => {
   it("extracts @mentions", () => {
-    assert.deepEqual(extractMentions("compare @plan.md and  @spec.txt please"), ["plan.md", "spec.txt"]);
+    assert.deepEqual(
+      extractMentions("compare @plan.md and  @spec.txt please"),
+      ["plan.md", "spec.txt"],
+    );
   });
 
   it("inlines mentioned docs into the prompt", async () => {
-    const chat = new TestableCliChat(new FakeDocClient(), {}, new Claude("model"));
+    const chat = new TestableCliChat(
+      new FakeDocClient(),
+      {},
+      new Claude("model"),
+    );
     await chat.process("Tell me about @plan.md");
     assert.equal(chat.messages.length, 1);
     const expected = buildQueryPrompt(
@@ -57,15 +74,20 @@ describe("CliChat", () => {
     const docClient = new FakeDocClient();
     const chat = new TestableCliChat(docClient, {}, new Claude("model"));
     await chat.process("/format plan.md");
-    assert.deepEqual(docClient.calls, [["format", { doc_id: "plan.md" }]]);
-    assert.deepEqual(chat.messages, [{ role: "user", content: "format plan.md" }]);
+    assert.deepEqual(docClient.calls, [["format", { docId: "plan.md" }]]);
+    assert.deepEqual(chat.messages, [
+      { role: "user", content: "format plan.md" },
+    ]);
   });
 });
 
 describe("convertPromptMessageToMessageParam", () => {
   it("maps single text content to a string", () => {
     assert.deepEqual(
-      convertPromptMessageToMessageParam({ role: "assistant", content: { type: "text", text: "hi" } }),
+      convertPromptMessageToMessageParam({
+        role: "assistant",
+        content: { type: "text", text: "hi" },
+      }),
       { role: "assistant", content: "hi" },
     );
   });
@@ -89,7 +111,13 @@ describe("convertPromptMessageToMessageParam", () => {
   });
 
   it("falls back to empty content", () => {
-    const message = { role: "user", content: { type: "image", data: "", mimeType: "image/png" } } as PromptMessage;
-    assert.deepEqual(convertPromptMessageToMessageParam(message), { role: "user", content: "" });
+    const message = {
+      role: "user",
+      content: { type: "image", data: "", mimeType: "image/png" },
+    } as PromptMessage;
+    assert.deepEqual(convertPromptMessageToMessageParam(message), {
+      role: "user",
+      content: "",
+    });
   });
 });

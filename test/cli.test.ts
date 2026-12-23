@@ -6,8 +6,8 @@ import type { Prompt } from "@modelcontextprotocol/sdk/types.js";
 import { getCommandSuggestion, getCompletions } from "../src/core/cli.ts";
 
 const prompts: Prompt[] = [
-  { name: "format", description: "Rewrite a doc in markdown", arguments: [{ name: "doc_id" }] },
-  { name: "summarize", description: "Summarize a doc", arguments: [{ name: "doc_id" }] },
+  { name: "format", description: "Rewrite a doc in markdown", arguments: [{ name: "docId" }] },
+  { name: "summarize", description: "Summarize a doc", arguments: [{ name: "docId" }] },
 ];
 const resources = ["deposition.md", "report.pdf", "plan.md"];
 
@@ -44,7 +44,7 @@ describe("getCompletions", () => {
 
 describe("getCommandSuggestion", () => {
   it("suggests the first argument of a known command", () => {
-    assert.equal(getCommandSuggestion("/format", prompts), " doc_id");
+    assert.equal(getCommandSuggestion("/format", prompts), " docId");
     assert.equal(getCommandSuggestion("/nope", prompts), null);
     assert.equal(getCommandSuggestion("/format x", prompts), null);
     assert.equal(getCommandSuggestion("format", prompts), null);

@@ -82,7 +82,7 @@ export function getCompletions(
   return NO_COMPLETIONS;
 }
 
-/** Ghost-text hint for a complete command, e.g. `/format` → ` doc_id`. */
+/** Ghost-text hint for a complete command, e.g. `/format` → ` docId`. */
 export function getCommandSuggestion(text: string, prompts: Prompt[]): string | null {
   if (!text.startsWith("/")) return null;
 

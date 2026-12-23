@@ -65,7 +65,7 @@ export class CliChat extends Chat {
   }
 
   async getPrompt(command: string, docId: string): Promise<PromptMessage[]> {
-    return this.docClient.getPrompt(command, { doc_id: docId });
+    return this.docClient.getPrompt(command, { docId });
   }
 
   protected async extractResources(query: string): Promise<string> {
@@ -94,7 +94,7 @@ export class CliChat extends Chat {
     const words = splitWords(query);
     const command = (words[0] ?? "").replaceAll("/", "");
 
-    const messages = await this.docClient.getPrompt(command, { doc_id: words[1] ?? "" });
+    const messages = await this.docClient.getPrompt(command, { docId: words[1] ?? "" });
 
     this.messages.push(...convertPromptMessagesToMessageParams(messages));
     return true;
